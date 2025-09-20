@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Fondo circular suave -->
+  <circle cx="16" cy="16" r="16" fill="#87CEEB"/>
+  
+  <!-- Pétalos del girasol -->
+  <g transform="translate(16,16)">
+    <!-- Pétalos exteriores -->
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(30)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(60)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(120)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(150)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(210)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(240)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(270)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(300)"/>
+    <ellipse cx="0" cy="-8" rx="2" ry="6" fill="#FFD700" transform="rotate(330)"/>
+    
+    <!-- Centro del girasol -->
+    <circle cx="0" cy="0" r="5" fill="#8B4513"/>
+    <circle cx="0" cy="0" r="3.5" fill="#654321"/>
+    
+    <!-- Detalles del centro -->
+    <circle cx="-1" cy="-1" r="0.5" fill="#4A2C17"/>
+    <circle cx="1" cy="0" r="0.5" fill="#4A2C17"/>
+    <circle cx="0" cy="1.5" r="0.5" fill="#4A2C17"/>
+    <circle cx="-1.5" cy="1" r="0.3" fill="#4A2C17"/>
+    <circle cx="1.5" cy="-0.5" r="0.3" fill="#4A2C17"/>
+  </g>
+  
+  <!-- Pequeña hoja en la esquina -->
+  <ellipse cx="26" cy="26" rx="3" ry="1.5" fill="#228B22" transform="rotate(45 26 26)"/>
+</svg>

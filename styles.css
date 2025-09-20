@@ -1,0 +1,583 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* Fondo */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+    z-index: -1;
+}
+
+/* Montañas */
+.mountains {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40%;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(45deg, #228B22, #32CD32);
+}
+
+.mountain1 {
+    left: 0;
+    width: 25%;
+    height: 80%;
+    clip-path: polygon(0% 100%, 50% 20%, 100% 100%);
+}
+
+.mountain2 {
+    left: 20%;
+    width: 30%;
+    height: 60%;
+    clip-path: polygon(0% 100%, 60% 40%, 100% 100%);
+}
+
+.mountain3 {
+    left: 45%;
+    width: 25%;
+    height: 70%;
+    clip-path: polygon(0% 100%, 40% 30%, 100% 100%);
+}
+
+.mountain4 {
+    left: 65%;
+    width: 20%;
+    height: 50%;
+    clip-path: polygon(0% 100%, 70% 50%, 100% 100%);
+}
+
+.mountain5 {
+    right: 0;
+    width: 20%;
+    height: 65%;
+    clip-path: polygon(0% 100%, 30% 35%, 100% 100%);
+}
+
+/* Nubes */
+.clouds {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    height: 30%;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    animation: float 20s infinite linear;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+}
+
+.cloud1 {
+    width: 80px;
+    height: 40px;
+    top: 20%;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.cloud1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 10px;
+}
+
+.cloud1::after {
+    width: 60px;
+    height: 40px;
+    top: -15px;
+    right: 10px;
+}
+
+.cloud2 {
+    width: 60px;
+    height: 30px;
+    top: 40%;
+    left: -80px;
+    animation-delay: -10s;
+}
+
+.cloud2::before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 5px;
+}
+
+.cloud2::after {
+    width: 50px;
+    height: 30px;
+    top: -10px;
+    right: 5px;
+}
+
+.cloud3 {
+    width: 70px;
+    height: 35px;
+    top: 60%;
+    left: -90px;
+    animation-delay: -5s;
+}
+
+.cloud3::before {
+    width: 45px;
+    height: 45px;
+    top: -22px;
+    left: 8px;
+}
+
+.cloud3::after {
+    width: 55px;
+    height: 35px;
+    top: -12px;
+    right: 8px;
+}
+
+@keyframes float {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(100vw + 100px));
+    }
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    max-width: 600px;
+}
+
+/* Títulos */
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #2E8B57;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Mensaje */
+.message-container {
+    margin: 30px 0;
+}
+
+.love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #8B4513;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.heart {
+    font-size: 2rem;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Contenedor de la flor */
+.flower-container {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Girasol */
+.sunflower {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    animation: gentle-sway 4s ease-in-out infinite;
+}
+
+/* Imagen del girasol fusionada */
+.sunflower-image {
+    width: 280px;
+    height: auto;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    transition: all 0.3s ease;
+    
+    /* Fusión con fondo blanco */
+    mix-blend-mode: multiply;
+    filter: contrast(1.1) brightness(1.05);
+    
+    /* Eliminar bordes duros */
+    border-radius: 10%;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8) inset;
+    
+    /* Máscara suave en los bordes */
+    -webkit-mask: radial-gradient(circle, black 60%, transparent 90%);
+    mask: radial-gradient(circle, black 60%, transparent 90%);
+}
+
+.sunflower-image:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    filter: contrast(1.15) brightness(1.1);
+}
+
+
+
+/* Fecha */
+.date-container {
+    margin-top: 30px;
+}
+
+.date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #2E8B57;
+    margin-bottom: 10px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #8B4513;
+}
+
+/* Animaciones */
+@keyframes gentle-sway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+@keyframes sunflower-sway {
+    0%, 100% { 
+        transform: rotate(0deg) scale(1);
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2)) brightness(1);
+    }
+    25% { 
+        transform: rotate(1deg) scale(1.01);
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25)) brightness(1.05);
+    }
+    75% { 
+        transform: rotate(-1deg) scale(0.99);
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15)) brightness(0.98);
+    }
+}
+
+@keyframes center-pulse {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1);
+        box-shadow: 
+            inset 0 0 20px rgba(0, 0, 0, 0.5),
+            0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    50% { 
+        transform: translateX(-50%) scale(1.05);
+        box-shadow: 
+            inset 0 0 25px rgba(0, 0, 0, 0.6),
+            0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .love-text {
+        font-size: 1.5rem;
+    }
+    
+    .sunflower {
+        width: 250px;
+        height: 350px;
+    }
+    
+    .petals {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .center {
+        width: 100px;
+        height: 100px;
+        top: 40px;
+    }
+    
+    .stem {
+        height: 130px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        padding: 30px 20px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .love-text {
+        font-size: 1.3rem;
+    }
+    
+    .sunflower {
+        width: 200px;
+        height: 300px;
+    }
+    
+    .petals {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .center {
+        width: 80px;
+        height: 80px;
+        top: 35px;
+    }
+    
+    .stem {
+        height: 110px;
+        width: 10px;
+    }
+    
+    .leaf1, .leaf2 {
+        width: 30px;
+        height: 18px;
+    }
+}
+
+/* Avionsitos */
+.airplanes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.airplane {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.8;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.airplane1 {
+    top: 15%;
+    left: -50px;
+    animation: fly-right 12s linear infinite;
+    animation-delay: 0s;
+}
+
+.airplane2 {
+    top: 25%;
+    right: -50px;
+    animation: fly-left 15s linear infinite;
+    animation-delay: 3s;
+}
+
+@keyframes fly-right {
+    0% {
+        left: -50px;
+        transform: rotate(0deg);
+    }
+    100% {
+        left: calc(100% + 50px);
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes fly-left {
+    0% {
+        right: -50px;
+        transform: rotate(180deg);
+    }
+    100% {
+        right: calc(100% + 50px);
+        transform: rotate(180deg);
+    }
+}
+
+/* Pajaritos */
+.birds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.bird {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.9;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.bird1 {
+    top: 10%;
+    left: -30px;
+    animation: bird-fly-wave 10s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.bird2 {
+    top: 35%;
+    right: -30px;
+    animation: bird-fly-circle 14s ease-in-out infinite;
+    animation-delay: 5s;
+}
+
+.bird3 {
+    top: 20%;
+    left: -30px;
+    animation: bird-fly-zigzag 16s ease-in-out infinite;
+    animation-delay: 8s;
+}
+
+@keyframes bird-fly-wave {
+    0% {
+        left: -30px;
+        top: 10%;
+        transform: rotate(0deg);
+    }
+    25% {
+        left: 25%;
+        top: 8%;
+        transform: rotate(5deg);
+    }
+    50% {
+        left: 50%;
+        top: 12%;
+        transform: rotate(-5deg);
+    }
+    75% {
+        left: 75%;
+        top: 8%;
+        transform: rotate(5deg);
+    }
+    100% {
+        left: calc(100% + 30px);
+        top: 10%;
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes bird-fly-circle {
+    0% {
+        right: -30px;
+        top: 35%;
+        transform: rotate(180deg);
+    }
+    25% {
+        right: 25%;
+        top: 30%;
+        transform: rotate(135deg);
+    }
+    50% {
+        right: 50%;
+        top: 40%;
+        transform: rotate(180deg);
+    }
+    75% {
+        right: 75%;
+        top: 30%;
+        transform: rotate(225deg);
+    }
+    100% {
+        right: calc(100% + 30px);
+        top: 35%;
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes bird-fly-zigzag {
+    0% {
+        left: -30px;
+        top: 20%;
+        transform: rotate(0deg);
+    }
+    20% {
+        left: 20%;
+        top: 15%;
+        transform: rotate(15deg);
+    }
+    40% {
+        left: 40%;
+        top: 25%;
+        transform: rotate(-15deg);
+    }
+    60% {
+        left: 60%;
+        top: 18%;
+        transform: rotate(10deg);
+    }
+    80% {
+        left: 80%;
+        top: 22%;
+        transform: rotate(-10deg);
+    }
+    100% {
+        left: calc(100% + 30px);
+        top: 20%;
+        transform: rotate(0deg);
+    }
+}
